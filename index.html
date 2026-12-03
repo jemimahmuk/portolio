@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jemimah Mukundwa – Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1B1B22;
+    --paper: #F3E9DF;
+    --card: #FFFFFF;
+    --muted: #5B5B66;
+    --blue: #2F5BEA;
+    --orange: #E8772E;
+    --line: #DCCBBB;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+  }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.15; margin: 0; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(243, 233, 223, 0.94);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+  }
+  nav .wrap { display: flex; gap: 24px; align-items: center; justify-content: space-between; padding-top: 16px; padding-bottom: 16px; flex-wrap: wrap; }
+  nav .name { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 700; color: var(--ink); text-decoration: none; }
+  nav ul { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; flex-wrap: wrap; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav a:hover { color: var(--blue); }
+  header.hero { background: var(--ink); color: var(--paper); padding: 96px 0 88px; }
+  .kicker { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #F5A36B; font-weight: 600; margin-bottom: 16px; }
+  .hero h1 { font-size: clamp(44px, 7vw, 80px); font-weight: 700; }
+  .hero p.lead { font-size: 20px; max-width: 640px; color: #D9D4CB; margin-top: 24px; }
+  .hero .links { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 12px 20px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px;
+    border: 1.5px solid var(--paper); color: var(--paper);
+  }
+  .btn.solid { background: var(--paper); color: var(--ink); }
+  .btn:hover { opacity: 0.85; }
+  section.block { padding: 72px 0; }
+  section.block + section.block { border-top: 1px solid var(--line); }
+  section.block h2 { font-size: clamp(30px, 4vw, 40px); margin-bottom: 28px; }
+  .about p { font-size: 18px; max-width: 720px; margin: 0 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .card { background: var(--card); border-radius: 18px; padding: 28px; border: 1px solid var(--line); }
+  .card h3 { font-size: 22px; margin-bottom: 6px; }
+  .card .meta { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+  .card ul { padding-left: 18px; margin: 0; font-size: 15px; }
+  .card li { margin-bottom: 8px; }
+  .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 8px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .stat .n { font-family: 'Fraunces', Georgia, serif; font-size: 40px; font-weight: 700; color: var(--blue); line-height: 1; }
+  .stat .l { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skills span { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 14px; }
+  .skill-group { margin-bottom: 20px; }
+  .skill-group h3 { font-size: 16px; margin-bottom: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .personal .card { border-left: 4px solid var(--orange); }
+  .placeholder { color: var(--orange); font-style: italic; }
+  .github-card { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .github-card p { margin: 0; color: var(--muted); }
+  .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
+  .hero-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; border: 2px solid var(--orange); }
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: start; }
+  .about-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; }
+  .photo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 32px; }
+  .photo-row img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 18px; }
+  @media (max-width: 760px) { .hero-grid, .about-grid { grid-template-columns: 1fr; } .hero-photo, .about-photo { max-width: 420px; } }
+  .bubble { position: relative; max-width: 320px; margin: 0; background: linear-gradient(160deg, #F4E9DF, #E6D3C1); border: 1.5px solid #D6BBA5; border-radius: 16px; padding: 10px 16px 8px; text-align: center; box-shadow: 0 10px 22px rgba(120, 85, 60, 0.14); }
+  .bubble::after { content: ''; position: absolute; bottom: -18px; left: 50%; margin-left: -14px; width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 14px solid #E6D3C1; }
+  .bubble h2 { font-size: 14px; margin-bottom: 2px; }
+  .bubble .sub { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+  .bubble a.pill { display: inline-block; margin: 4px; padding: 7px 12px; font-size: 13px; border-radius: 999px; background: #FFF4EC; border: 1.5px solid #F5C6A5; color: var(--ink); text-decoration: none; font-weight: 600; }
+  .bubble a.pill:hover { background: #F5C6A5; }
+  .planner { margin: 32px 0 0; }
+  .planner img { width: 100%; border-radius: 18px; border: 1px solid var(--line); }
+  .planner figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align: center; }
+  footer { padding: 40px 0; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="name" href="#top">Jemimah Mukundwa</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#personal">Beyond work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+    <div class="kicker">Digital Enterprise Management · University of Toronto Mississauga</div>
+    <h1>I make complicated information easy to act on.</h1>
+    <p class="lead">Fourth-year student and aspiring project manager in tech, with experience in product, student advocacy, and content. Looking for a Winter 2027 internship in marketing operations and content.</p>
+    <div class="links">
+      <a class="btn solid" href="mailto:jem.mukundwa@mail.utoronto.ca">Email me</a>
+      <a class="btn" href="https://github.com/jemimahmuk" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    </div>
+    <img class="hero-photo" src="images/headshot.jpg" alt="Jemimah Mukundwa smiling in front of a textured grey wall">
+  </div>
+</header>
+
+<section class="block about" id="about">
+  <div class="wrap about-grid">
+    <div>
+    <h2>About</h2>
+    <p>When I was on the UTM Student Union Housing Committee, students had no single place to get clear answers about renting. We gave them one: four seminars on Ontario renting laws, a student-facing website, and a Housing Guide that explained where to get legal support.</p>
+    <p>At DIAMINATE I worked on market and user research, feature prioritization, and go-to-market planning for product launches. I also built an automation that turned meeting notes into assigned tickets.</p>
+    <p>I produce short-form content on TikTok (8,347 followers, with a top video at 1.4M plays) using CapCut, I'm familiar with Canva, and I'm a big Substack reader and fan. I want to learn how a digital agency helps people tell their stories clearly online.</p>
+    </div>
+    <img class="about-photo" src="images/presenting.jpg" alt="Jemimah presenting to a group of students in a meeting room">
+  </div>
+</section>
+
+<section class="block" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Product Management Intern</h3>
+        <div class="meta">DIAMINATE · Toronto, ON · Oct 2025 – Apr 2026</div>
+        <ul>
+          <li>Built an automation that converts meeting notes into assigned Jira tickets, increasing team productivity by 80%.</li>
+          <li>Led a cross-functional team of six through 14 biweekly sprints, with 85% on-time completion.</li>
+          <li>Ran 100+ automated user interviews to inform feature prioritization and roadmap planning.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>President's Associate</h3>
+        <div class="meta">UTM Student Union · Mississauga, ON · Jun 2024 – Apr 2025</div>
+        <ul>
+          <li>Expanded awareness of union programs and services to 1,000+ students through multi-channel campaigns.</li>
+          <li>Advocated with MiWay for route adjustments that improved campus bus access.</li>
+          <li>Planned Black History Month programming that reached 100+ attendees.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Vice President External</h3>
+        <div class="meta">African Student Association · Mississauga, ON · Jun 2024 – Apr 2025</div>
+        <ul>
+          <li>Secured $9,000 in sponsorships for cultural and professional events.</li>
+          <li>Coordinated events for 200+ attendees, leading stakeholder communications.</li>
+          <li>Grew membership by 50+ new members through outreach strategy.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Research Director, Housing Committee</h3>
+        <div class="meta">UTM Student Union · Mississauga, ON · Oct 2023 – Apr 2024</div>
+        <ul>
+          <li>Launched a student-led Housing Committee that delivered 4 seminars and a student-facing website.</li>
+          <li>Led a student team through 4 housing advocacy projects.</li>
+          <li>Delivered 2 student-led inclusion initiatives.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Logistics Support Intern</h3>
+        <div class="meta">Economic Development Council · Friday Harbor · Apr 2023 – Sep 2023</div>
+        <ul>
+          <li>Managed data and documentation systems for 100+ clients, businesses, and files.</li>
+          <li>Coordinated logistics for a county fair with 10,000+ attendees across four days.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="photo-row">
+      <img src="images/utmsu-table.jpg" alt="Jemimah beside the UTM Student Union information table with a Pikachu mascot">
+      <img src="images/utmsu-team.jpg" alt="Students handing out campus election flyers">
+    </div>
+  </div>
+</section>
+
+<section class="block" id="impact">
+  <div class="wrap">
+    <h2>Impact at a glance</h2>
+    <div class="stat-row">
+      <div class="stat"><div class="n">80%</div><div class="l">Team productivity gain from meeting-notes automation</div></div>
+      <div class="stat"><div class="n">85%</div><div class="l">On-time sprint completion over 14 sprints</div></div>
+      <div class="stat"><div class="n">$9,000</div><div class="l">Sponsorships secured for student events</div></div>
+      <div class="stat"><div class="n">1,000+</div><div class="l">Students reached by union campaigns</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="card github-card">
+      <div>
+        <h3>GitHub</h3>
+        <p>My code, automations, and experiments live on GitHub.</p>
+      </div>
+      <a class="btn solid" href="https://github.com/jemimahmuk" target="_blank" rel="noopener" style="color: var(--paper); border-color: var(--ink); background: var(--ink);">View github.com/jemimahmuk</a>
+    </div>
+    <div class="grid" style="margin-top: 20px;">
+      <div class="card">
+        <h3><a href="https://jemimahmuk.github.io/lab-5--friday-harbor/" target="_blank" rel="noopener">Friday Harbor: Soundscape and Visualscape</a> <a href="https://github.com/jemimahmuk/lab-5--friday-harbor" target="_blank" rel="noopener" style="font-size: 13px; font-weight: 400;">(code)</a></h3>
+        <div class="meta">Interactive web project · Friday Harbor, WA</div>
+        <p style="font-size: 15px;">An animated harbour scene with a live soundscape, clickable boats, a gull, a bell buoy and an orca, plus chapter jumps and captions. Inspired by the town I worked in during my 2023 logistics internship.</p>
+      </div>
+      <div class="card">
+        <h3><a href="https://jemimahmuk.github.io/web-in-real-time/" target="_blank" rel="noopener">The Web in Real Time</a> <a href="https://github.com/jemimahmuk/web-in-real-time" target="_blank" rel="noopener" style="font-size: 13px; font-weight: 400;">(code)</a></h3>
+        <div class="meta">Web app · Live API data</div>
+        <p style="font-size: 15px;">A weather page that pulls current conditions from the Open-Meteo API for four cities, with a Celsius and Fahrenheit toggle and automatic refresh every five minutes.</p>
+      </div>
+      <div class="card">
+        <h3><a href="https://jemimahmuk.github.io/red-riding-hood/" target="_blank" rel="noopener">The Power of Sequencing: Little Red Riding Hood</a> <a href="https://github.com/jemimahmuk/red-riding-hood" target="_blank" rel="noopener" style="font-size: 13px; font-weight: 400;">(code)</a></h3>
+        <div class="meta">Interactive story · Web</div>
+        <p style="font-size: 15px;">A three-step story built from the same images in two different orders, with captions that change the meaning of each scene.</p>
+      </div>
+      <div class="card">
+        <h3><a href="https://jemimahmuk.github.io/Lab-4/" target="_blank" rel="noopener">Red's Choice</a> <a href="https://github.com/jemimahmuk/Lab-4" target="_blank" rel="noopener" style="font-size: 13px; font-weight: 400;">(code)</a></h3>
+        <div class="meta">Choose-your-path game · Web</div>
+        <p style="font-size: 15px;">A branching Red Riding Hood adventure that tracks the player's choices, a kindness score, and which endings they have found.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skill-group">
+      <h3>Content and storytelling</h3>
+      <div class="skills"><span>Written communication</span><span>Housing Guide writing</span><span>Substack</span><span>Public-facing content</span></div>
+    </div>
+    <div class="skill-group">
+      <h3>Video and design</h3>
+      <div class="skills"><span>CapCut</span><span>Canva</span><span>Short-form video</span><span>Graphic design</span><span>YouTube</span><span>Photography</span></div>
+    </div>
+    <div class="skill-group">
+      <h3>Go-to-market and outreach</h3>
+      <div class="skills"><span>LinkedIn Sales Navigator</span><span>Dripify</span><span>Multi-channel campaigns</span><span>Market research</span></div>
+    </div>
+    <div class="skill-group">
+      <h3>Operations and tools</h3>
+      <div class="skills"><span>Notion</span><span>Jira</span><span>Workflow automation</span><span>CRM</span><span>Microsoft 365</span></div>
+    </div>
+    <div class="skill-group">
+      <h3>Technical</h3>
+      <div class="skills"><span>HTML/CSS</span><span>Python</span><span>Data analysis</span><span>Claude</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block personal" id="personal">
+  <div class="wrap">
+    <h2>Beyond work</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Interests</h3>
+        <p>Content creation, Rwandan traditional dance, and singing at church. I love working out, hiking in the summer, and being adventurous. I also work part-time at a gym.</p>
+      </div>
+      <div class="card">
+        <h3>Currently training</h3>
+        <p>I'm training to become a runner and building discipline and consistency.</p>
+        <p>I'm also trying to survive university and keep my sanity lol.</p>
+      </div>
+      <div class="card">
+        <h3>Why this work matters to me</h3>
+        <p>Making short-form content taught me that a good story has to earn attention fast. Many purpose-driven founders have the work but not the words to share it, and I want to help them show up online so their mission reaches the people it's for.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="wrap">
+    <h2 style="font-size: 22px; margin-bottom: 6px;">Let's connect, reach out anytime!</h2>
+    <p><a href="mailto:jem.mukundwa@mail.utoronto.ca">jem.mukundwa@mail.utoronto.ca</a> &middot; <a href="https://github.com/jemimahmuk" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Jemimah Mukundwa · Toronto, ON</div>
+</footer>
+
+</body>
+</html>
